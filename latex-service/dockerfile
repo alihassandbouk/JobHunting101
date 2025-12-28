@@ -1,0 +1,23 @@
+FROM python:3.11-slim-bookworm
+
+# Install LaTeX stack needed for Beamer slides (beamer is included in texlive-latex-recommended)
+RUN apt-get update -o Acquire::Retries=3 && apt-get install -y --no-install-recommends \
+    texlive-latex-base \
+    texlive-latex-recommended \
+    texlive-fonts-recommended \
+    texlive-latex-extra \
+    texlive-pictures \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY main.py .
+
+RUN mkdir -p /tmp/latex
+
+EXPOSE 8000
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
