@@ -4,7 +4,7 @@ services:
 
   pg:
     image: ankane/pgvector:latest
-    container_name: airflow-postgres
+    container_name: n8n-postgres
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -48,8 +48,8 @@ services:
     ports:
       - "5678:5678"
     volumes:
-      - n8n_jobjunting:/home/node/.n8n
-      - ./workflows:/workflows
+      - n8n_jobhunting:/home/node/.n8n
+      #- ./workflows:/workflows
     depends_on:
       pg:
         condition: service_healthy
